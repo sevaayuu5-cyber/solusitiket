@@ -1,13 +1,347 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SolusiTiket - Solusi Tiket Terpercaya</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolusiTiket - Solusi Tiket Terpercaya</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="font-sans text-gray-700">
+
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed top-0 w-full bg-white shadow-sm z-50">
+    <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+      <a href="#hero" class="flex items-center gap-2">
+        <i class="fa-solid fa-ticket text-blue-600 text-2xl"></i>
+        <span class="text-xl font-bold text-gray-800">Solusi<span class="text-blue-600">Tiket</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#hero" class="text-gray-600 hover:text-blue-600 font-medium text-sm transition-colors">Beranda</a>
+        <a href="#about" class="text-gray-600 hover:text-blue-600 font-medium text-sm transition-colors">Tentang</a>
+        <a href="#services" class="text-gray-600 hover:text-blue-600 font-medium text-sm transition-colors">Layanan</a>
+        <a href="#contact" class="text-gray-600 hover:text-blue-600 font-medium text-sm transition-colors">Kontak</a>
+        <a href="#contact" class="px-5 py-2 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 transition-colors">Hubungi Kami</a>
+      </div>
+
+      <button id="menu-btn" class="md:hidden text-gray-700">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-6 py-4 space-y-3">
+      <a href="#hero" class="block text-gray-600 hover:text-blue-600 font-medium" onclick="closeMenu()">Beranda</a>
+      <a href="#about" class="block text-gray-600 hover:text-blue-600 font-medium" onclick="closeMenu()">Tentang</a>
+      <a href="#services" class="block text-gray-600 hover:text-blue-600 font-medium" onclick="closeMenu()">Layanan</a>
+      <a href="#contact" class="block text-gray-600 hover:text-blue-600 font-medium" onclick="closeMenu()">Kontak</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero" class="bg-blue-600 pt-28 pb-20">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6">
+        Solusi Tiket Terpercaya untuk Perjalanan Anda
+      </h1>
+      <p class="text-blue-100 text-lg max-w-2xl mx-auto mb-10">
+        Pesan tiket pesawat, kereta api, bus, dan hotel dengan harga terbaik.
+        Proses cepat, aman, dan pelayanan 24/7.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#services" class="px-8 py-3 bg-white text-blue-600 font-bold rounded-lg hover:bg-blue-50 transition-colors">Lihat Layanan</a>
+        <a href="#contact" class="px-8 py-3 border-2 border-white text-white font-bold rounded-lg hover:bg-white/10 transition-colors">Hubungi Kami</a>
+      </div>
+
+      <div class="mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto">
+        <div>
+          <div class="text-3xl font-bold text-white">50K+</div>
+          <div class="text-blue-200 text-sm mt-1">Pelanggan</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-white">100+</div>
+          <div class="text-blue-200 text-sm mt-1">Mitra</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-white">99%</div>
+          <div class="text-blue-200 text-sm mt-1">Kepuasan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="bg-blue-50 rounded-2xl p-10 text-center">
+            <div class="text-7xl mb-4">&#127970;</div>
+            <h3 class="text-xl font-bold text-gray-800">SolusiTiket</h3>
+            <p class="text-gray-500 text-sm mt-1">Sejak 2011</p>
+            <div class="mt-6 flex justify-center gap-3">
+              <span class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-xl shadow-sm">&#9992;&#65039;</span>
+              <span class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-xl shadow-sm">&#128646;</span>
+              <span class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-xl shadow-sm">&#128652;</span>
+              <span class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-xl shadow-sm">&#127976;</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-sm font-semibold text-blue-600 mb-2 uppercase tracking-wide">Tentang Kami</h2>
+          <h3 class="text-3xl font-bold text-gray-800 mb-4">
+            Platform Tiket <span class="text-blue-600">Terpercaya</span> di Indonesia
+          </h3>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            SolusiTiket didirikan pada tahun 2011 dengan visi menyederhanakan proses
+            pemesanan tiket perjalanan di Indonesia. Kami menghubungkan pelanggan dengan
+            ratusan maskapai, operator kereta api, dan penyedia akomodasi terkemuka.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-6">
+            Dengan teknologi terdepan dan komitmen terhadap kepuasan pelanggan, kami telah
+            melayani lebih dari 50.000 pelanggan dan memproses jutaan transaksi secara aman.
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="flex items-center gap-2">
+              <span class="text-blue-600 font-bold">&#10003;</span>
+              <span class="text-sm text-gray-700">Real-time Booking</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-blue-600 font-bold">&#10003;</span>
+              <span class="text-sm text-gray-700">Harga Transparan</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-blue-600 font-bold">&#10003;</span>
+              <span class="text-sm text-gray-700">Support 24/7</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-blue-600 font-bold">&#10003;</span>
+              <span class="text-sm text-gray-700">Pembayaran Aman</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-20 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-sm font-semibold text-blue-600 mb-2 uppercase tracking-wide">Layanan</h2>
+        <h3 class="text-3xl font-bold text-gray-800 mb-3">Semua Kebutuhan Perjalanan Anda</h3>
+        <p class="text-gray-500 max-w-xl mx-auto">Layanan lengkap untuk perjalanan yang nyaman dan berkesan.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Tiket Pesawat -->
+        <div class="bg-white rounded-xl p-6 border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-plane"></i>
+          </div>
+          <h4 class="text-lg font-bold text-gray-800 mb-2">Tiket Pesawat</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">Domestik & internasional dari seluruh maskapai ternama dengan harga kompetitif.</p>
+        </div>
+
+        <!-- Tiket Kereta Api -->
+        <div class="bg-white rounded-xl p-6 border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-train"></i>
+          </div>
+          <h4 class="text-lg font-bold text-gray-800 mb-2">Tiket Kereta Api</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">Booking tiket kereta seluruh Indonesia dengan pemilihan kursi real-time.</p>
+        </div>
+
+        <!-- Tiket Bus -->
+        <div class="bg-white rounded-xl p-6 border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-bus"></i>
+          </div>
+          <h4 class="text-lg font-bold text-gray-800 mb-2">Tiket Bus & Travel</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">Tiket bus AKAP dan travel antar kota dengan berbagai pilihan kelas.</p>
+        </div>
+
+        <!-- Reservasi Hotel -->
+        <div class="bg-white rounded-xl p-6 border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-hotel"></i>
+          </div>
+          <h4 class="text-lg font-bold text-gray-800 mb-2">Reservasi Hotel</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">Akomodasi dari budget hingga bintang lima dengan harga spesial.</p>
+        </div>
+
+        <!-- Corporate Travel -->
+        <div class="bg-white rounded-xl p-6 border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <h4 class="text-lg font-bold text-gray-800 mb-2">Corporate Travel</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">Solusi perjalanan bisnis dengan dashboard manajemen dan laporan lengkap.</p>
+        </div>
+
+        <!-- Paket Wisata -->
+        <div class="bg-white rounded-xl p-6 border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-umbrella-beach"></i>
+          </div>
+          <h4 class="text-lg font-bold text-gray-800 mb-2">Paket Wisata</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">Paket liburan lengkap termasuk transportasi, akomodasi, dan tur guide.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-sm font-semibold text-blue-600 mb-2 uppercase tracking-wide">Kontak</h2>
+        <h3 class="text-3xl font-bold text-gray-800 mb-3">Hubungi Kami</h3>
+        <p class="text-gray-500">Ada pertanyaan? Tim kami siap membantu Anda.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10">
+        <!-- Form -->
+        <form class="space-y-4" onsubmit="event.preventDefault()">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input type="text" placeholder="Nama Lengkap" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm" />
+            <input type="email" placeholder="Email" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm" />
+          </div>
+          <input type="text" placeholder="Subjek" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm" />
+          <textarea rows="5" placeholder="Pesan Anda..." class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm resize-none"></textarea>
+          <button type="submit" class="px-8 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors">
+            Kirim Pesan
+          </button>
+        </form>
+
+        <!-- Info -->
+        <div class="space-y-6">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-gray-800">Telepon</div>
+              <div class="text-gray-500 text-sm">0800-123-SOLUSI</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-gray-800">Email</div>
+              <div class="text-gray-500 text-sm">info@solusitiket.co.id</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-gray-800">Alamat</div>
+              <div class="text-gray-500 text-sm">Jl. Sudirman No. 123, Jakarta Pusat 10220</div>
+            </div>
+          </div>
+
+          <div class="bg-blue-50 rounded-xl p-6 mt-4">
+            <h4 class="font-bold text-gray-800 mb-2">Jam Operasional</h4>
+            <div class="text-sm text-gray-600 space-y-1">
+              <p>Senin - Jumat: 08:00 - 21:00</p>
+              <p>Sabtu: 09:00 - 18:00</p>
+              <p>Minggu: 09:00 - 15:00</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 pt-16 pb-8">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <i class="fa-solid fa-ticket text-blue-400 text-xl"></i>
+            <span class="text-lg font-bold text-white">Solusi<span class="text-blue-400">Tiket</span></span>
+          </div>
+          <p class="text-sm leading-relaxed">Platform pemesanan tiket terpercaya di Indonesia. Melayani kebutuhan perjalanan Anda sejak 2011.</p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4 text-sm">Layanan</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#services" class="hover:text-white transition-colors">Tiket Pesawat</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">Tiket Kereta Api</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">Tiket Bus</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">Reservasi Hotel</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4 text-sm">Perusahaan</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#about" class="hover:text-white transition-colors">Tentang Kami</a></li>
+            <li><a href="#contact" class="hover:text-white transition-colors">Kontak</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Karir</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4 text-sm">Ikuti Kami</h4>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800 pt-8 text-center text-sm">
+        <p>&copy; 2026 SolusiTiket. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      const icon = menuBtn.querySelector('i');
+      if (mobileMenu.classList.contains('hidden')) {
+        icon.className = 'fa-solid fa-bars text-xl';
+      } else {
+        icon.className = 'fa-solid fa-xmark text-xl';
+      }
+    });
+
+    function closeMenu() {
+      mobileMenu.classList.add('hidden');
+      menuBtn.querySelector('i').className = 'fa-solid fa-bars text-xl';
+    }
+  </script>
+</body>
 </html>
